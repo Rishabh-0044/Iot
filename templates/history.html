@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Scan History</h1>
+<p class="subtitle">Track previous security assessments.</p>
+
+<div class="panel table-panel">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Scan ID</th>
+                <th>Date and Time</th>
+                <th>Devices Scanned</th>
+                <th>Vulnerabilities Found</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for s in scans %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.scan_date.strftime('%d-%m-%Y %H:%M') }}</td>
+                <td>{{ s.devices_scanned }}</td>
+                <td>{{ s.vulnerabilities_found }}</td>
+                <td>{{ s.status }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No scan history available.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>IoT Sentinel - Vulnerability Scanner</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>🛡 IoT Sentinel</h2>
+    <p class="side-label">SECURITY MANAGEMENT</p>
+
+    <a href="/">▦ Dashboard</a>
+    <a href="/devices">▣ IoT Devices</a>
+    <a href="/vulnerabilities">⚠ Vulnerabilities</a>
+    <a href="/history">◷ Scan History</a>
+
+    <div class="sidebar-bottom">
+        <p>IoT Security Scanner</p>
+        <small>Version 1.0</small>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h3>IoT Security Center</h3>
+            <small>Network vulnerability monitoring</small>
+        </div>
+
+        <span class="admin">Administrator</span>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

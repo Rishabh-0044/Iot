@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Vulnerability Management</h1>
+<p class="subtitle">Detected security weaknesses and remediation guidance.</p>
+
+<div class="panel table-panel">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Device</th>
+                <th>Vulnerability</th>
+                <th>CVE ID</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for v in findings %}
+            <tr>
+                <td>{{ v.device.name }}</td>
+                <td>{{ v.title }}</td>
+                <td>{{ v.cve_id or "N/A" }}</td>
+
+                <td>
+                    <span class="risk {{ v.severity|lower }}">
+                        {{ v.severity }}
+                    </span>
+                </td>
+
+                <td>{{ v.status }}</td>
+
+                <td>
+                    {% if v.status == "Open" %}
+                    <form action="/remediate/{{ v.id }}" method="POST">
+                        <button class="fix-btn" type="submit"
+                        onclick="return confirm('Mark as fixed?')">
+                            Mark Fixed
+                        </button>
+                    </form>
+                    {% else %}
+                        <span class="status">Remediated</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="6">
+                    <strong>Description:</strong>
+                    {{ v.description }}
+                    <br><br>
+                    <strong>Remediation:</strong>
+                    {{ v.remediation }}
+                </td>
+            </tr>
+
+        {% else %}
+            <tr>
+                <td colspan="6">No vulnerability findings available.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

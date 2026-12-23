@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>IoT Device Management</h1>
+<p class="subtitle">Register devices and their verified configurations.</p>
+
+<div class="panel">
+
+    <h3>Add New IoT Device</h3>
+
+    <form action="/add_device" method="POST" class="device-form">
+
+        <label>Device Name</label>
+        <input name="name" placeholder="IP Security Camera" required>
+
+        <label>IP Address</label>
+        <input name="ip_address" placeholder="192.168.1.105" required>
+
+        <label>Device Type</label>
+        <select name="device_type">
+            <option>Camera</option>
+            <option>Router</option>
+            <option>Smart TV</option>
+            <option>Smart Bulb</option>
+            <option>Smart Speaker</option>
+            <option>Industrial IoT</option>
+            <option>Other</option>
+        </select>
+
+        <label>Manufacturer</label>
+        <input name="manufacturer" placeholder="Manufacturer name" required>
+
+        <label>Device Model</label>
+        <input name="model" placeholder="Model number">
+
+        <label>Firmware Version</label>
+        <input name="firmware" placeholder="1.0.2" required>
+
+        <label>Observed Open Ports</label>
+        <input name="open_ports" placeholder="22,23,80">
+
+        <small>Enter previously verified port numbers separated by commas.</small>
+
+        <label>Unnecessary Services</label>
+        <input name="unnecessary_services"
+               placeholder="FTP, UPnP">
+
+        <label>CVE Reference (if verified)</label>
+        <input name="cve_id" placeholder="CVE-YYYY-NNNNN">
+
+        <label>CVE Severity</label>
+        <select name="cve_severity">
+            <option>Critical</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+
+        <div class="check-group">
+            <label>
+                <input type="checkbox"
+                       name="default_credentials"
+                       value="yes">
+                Factory-default credentials confirmed
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       name="firmware_current"
+                       value="yes">
+                Firmware confirmed up to date
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       name="management_https"
+                       value="yes">
+                HTTPS management confirmed
+            </label>
+        </div>
+
+        <button type="submit" class="scan-btn">
+            Register Device
+        </button>
+
+    </form>
+</div>
+
+<div class="panel table-panel">
+
+    <h3>Registered Devices</h3>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>IP Address</th>
+            <th>Type</th>
+            <th>Firmware</th>
+        </tr>
+
+        {% for d in devices %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.name }}</td>
+            <td>{{ d.ip_address }}</td>
+            <td>{{ d.device_type }}</td>
+            <td>{{ d.firmware }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No devices registered.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <h1>Security Dashboard</h1>
+        <p>Monitor and protect your connected IoT devices.</p>
+    </div>
+
+    <form action="/run_scan" method="POST">
+        <button class="scan-btn" type="submit">
+            🔍 Run Security Assessment
+        </button>
+    </form>
+</section>
+
+<div class="cards">
+
+    <div class="stat-card blue">
+        <span>Total Devices</span>
+        <h1>{{ total_devices }}</h1>
+        <small>Registered devices</small>
+    </div>
+
+    <div class="stat-card red">
+        <span>Critical Issues</span>
+        <h1>{{ critical }}</h1>
+        <small>Immediate attention required</small>
+    </div>
+
+    <div class="stat-card orange">
+        <span>High Risk</span>
+        <h1>{{ high }}</h1>
+        <small>Security issues</small>
+    </div>
+
+    <div class="stat-card green">
+        <span>Secure Devices</span>
+        <h1>{{ secure_devices }}</h1>
+        <small>No open findings recorded</small>
+    </div>
+
+</div>
+
+<div class="charts">
+
+    <div class="panel">
+        <h3>Vulnerability Distribution</h3>
+
+        <canvas id="vulnerabilityChart"></canvas>
+    </div>
+
+    <div class="panel">
+        <h3>Device Security Overview</h3>
+
+        <canvas id="deviceChart"></canvas>
+    </div>
+
+</div>
+
+<div class="panel table-panel">
+
+    <h3>Registered IoT Devices</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Device</th>
+                <th>IP Address</th>
+                <th>Device Type</th>
+                <th>Firmware</th>
+                <th>Manufacturer</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for device in devices %}
+            <tr>
+                <td>{{ device.name }}</td>
+                <td>{{ device.ip_address }}</td>
+                <td>{{ device.device_type }}</td>
+                <td>{{ device.firmware }}</td>
+                <td>{{ device.manufacturer }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No devices registered.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<div class="panel table-panel">
+
+    <h3>Recent Scan History</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Scan ID</th>
+                <th>Date</th>
+                <th>Devices Scanned</th>
+                <th>Findings</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for scan in scans %}
+            <tr>
+                <td>#{{ scan.id }}</td>
+                <td>{{ scan.scan_date.strftime('%d-%m-%Y %H:%M') }}</td>
+                <td>{{ scan.devices_scanned }}</td>
+                <td>{{ scan.vulnerabilities_found }}</td>
+                <td><span class="status">{{ scan.status }}</span></td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No scans available.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+const vulnerabilityData = {
+    labels: ['Critical', 'High', 'Medium', 'Low'],
+    datasets: [{
+        data: [
+            {{ critical }},
+            {{ high }},
+            {{ medium }},
+            {{ low }}
+        ],
+        backgroundColor: [
+            '#ef4444',
+            '#f97316',
+            '#eab308',
+            '#22c55e'
+        ],
+        borderWidth: 0
+    }]
+};
+
+new Chart(document.getElementById('vulnerabilityChart'), {
+    type: 'doughnut',
+    data: vulnerabilityData,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById('deviceChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Registered', 'Secure'],
+        datasets: [{
+            label: 'Devices',
+            data: [
+                {{ total_devices }},
+                {{ secure_devices }}
+            ],
+            backgroundColor: ['#3b82f6', '#22c55e']
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
